@@ -62,6 +62,17 @@
           }
         ],
         "matcher": "Bash"
+      },
+      {
+        "hooks": [
+          {
+            "command": "sh -c 'f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/alembic-migration-guard.cjs\"; [ ! -f \"$f\" ] || node \"$f\"'",
+            "name": "alembic-migration-guard",
+            "timeout": 5000,
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit"
       }
     ],
     "UserPromptSubmit": [
