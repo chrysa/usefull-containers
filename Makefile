@@ -66,7 +66,7 @@ install: ## No install step — containers are standalone
 install-dev: ## No dev install step — the commit gate is host-native (uv tool install pre-commit)
 	@echo "No dev install step — install the host gate once with 'uv tool install pre-commit'"
 
-UV_IMAGE ?= ghcr.io/astral-sh/uv:0.13.15-python3.14-trixie-slim
+UV_IMAGE ?= ghcr.io/astral-sh/uv:0.13.15-python3.14-trixie-slim@sha256:7e6ab7c586d3c3f04c87402afbd6ff91173fc7b127f4ee76e89c57e95a7cfca6
 UV_LOCKED_SERVICES ?= django-drf flask flask-db-migrations pytest python-dev
 UV_DOCKER = docker run --rm -u "$$(id -u):$$(id -g)" -e UV_CACHE_DIR=/tmp/uv-cache -e UV_PYTHON_DOWNLOADS=never
 
