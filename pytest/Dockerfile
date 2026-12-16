@@ -17,18 +17,18 @@ RUN set -x \
     && chown -R pytest:pytest /app \
     && chmod +x /opt/docker-entrypoint.sh
 
-USER pytest
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /usr/local/bin/uv
+ENV UV_PYTHON_DOWNLOADS=never \
+    UV_NO_CACHE=1 \
+    UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1 \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    VIRTUAL_ENV=/opt/venv \
+    PATH=/opt/venv/bin:$PATH
+COPY pyproject.toml uv.lock /opt/env/
+RUN uv sync --locked --no-build --no-install-project --project /opt/env \
+    && chown -R pytest:pytest /opt/venv
 
-RUN set -x \
-    && python -m pip install --only-binary :all: --quiet --no-cache-dir --upgrade pip \
-    && pip install --only-binary :all: --quiet --no-cache-dir faker==18.4.0 \
-    && pip install --only-binary :all: --quiet --no-cache-dir mock==5.0.1 \
-    && pip install --only-binary :all: --quiet --no-cache-dir pytest==7.2.2 \
-    && pip install --only-binary :all: --quiet --no-cache-dir pytest-benchmark==4.0.0 \
-    && pip install --only-binary :all: --quiet --no-cache-dir pytest-cov==4.0.0 \
-    && pip install --only-binary :all: --quiet --no-cache-dir pytest-depends==1.0.1 \
-    && pip install --only-binary :all: --quiet --no-cache-dir pytest-func-cov==0.2.3 \
-    && pip install --only-binary :all: --quiet --no-cache-dir pytest-html==3.2.0 \
-    && pip install --only-binary :all: --quiet --no-cache-dir pytest-mock==3.10.0
+USER pytest
 
 ENTRYPOINT ["/opt/docker-entrypoint.sh"]

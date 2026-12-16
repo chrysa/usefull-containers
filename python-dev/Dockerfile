@@ -8,10 +8,15 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 WORKDIR /app
 
-RUN set -x \
-    && python -m pip install --only-binary :all: --quiet --no-cache-dir --upgrade pip \
-    && pip install --only-binary :all: --quiet --no-cache-dir ipython==8.12.0 \
-    && pip install --only-binary :all: --quiet --no-cache-dir ipdb==0.13.13 \
-    && pip install --only-binary :all: --quiet --no-cache-dir prompt-toolkit==3.0.38
-
 CMD ["ipython"]
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /usr/local/bin/uv
+ENV UV_PYTHON_DOWNLOADS=never \
+    UV_NO_CACHE=1 \
+    UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1 \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    VIRTUAL_ENV=/opt/venv \
+    PATH=/opt/venv/bin:$PATH
+COPY pyproject.toml uv.lock /opt/env/
+RUN uv sync --locked --no-build --no-install-project --project /opt/env
+

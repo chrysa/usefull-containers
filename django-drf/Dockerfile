@@ -14,13 +14,18 @@ WORKDIR ${TARGET_FOLDER}
 
 RUN set -exo pipefail \
     && apk add --quiet --update --no-cache build-base linux-headers \
-    && pip install --only-binary :all: --quiet --upgrade --no-cache-dir pip \
-    && pip install --only-binary :all: --quiet --no-cache-dir django==4.1.7 \
-    && pip install --only-binary :all: --quiet --no-cache-dir djangorestframework==3.14.0 \
-    && pip install --only-binary :all: --quiet --no-cache-dir requests==2.28.2 \
-    && pip install --only-binary :all: --quiet --no-cache-dir uWSGI==2.0.21 \
     && mkdir -p /var/log/uwsgi /socket \
     && find /scripts -name "*.sh" -exec chmod +x {} \;
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /usr/local/bin/uv
+ENV UV_PYTHON_DOWNLOADS=never \
+    UV_NO_CACHE=1 \
+    UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1 \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    VIRTUAL_ENV=/opt/venv \
+    PATH=/opt/venv/bin:$PATH
+COPY pyproject.toml uv.lock /opt/env/
+RUN uv sync --locked --no-build --no-install-project --project /opt/env
 
 EXPOSE 8000
 

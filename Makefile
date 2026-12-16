@@ -63,8 +63,22 @@ help-%: ## Show help for a specific target
 install: ## No install step — containers are standalone
 	@echo "No install step needed — run 'docker compose up' directly"
 
-install-dev: ## No dev install step — the commit gate is host-native (pipx install pre-commit)
-	@echo "No dev install step — install the host gate once with 'pipx install pre-commit'"
+install-dev: ## No dev install step — the commit gate is host-native (uv tool install pre-commit)
+	@echo "No dev install step — install the host gate once with 'uv tool install pre-commit'"
+
+UV_IMAGE ?= ghcr.io/astral-sh/uv:0.13.15-python3.14-trixie-slim
+UV_LOCKED_SERVICES ?= django-drf flask flask-db-migrations pytest python-dev
+UV_DOCKER = docker run --rm -u "$$(id -u):$$(id -g)" -e UV_CACHE_DIR=/tmp/uv-cache -e UV_PYTHON_DOWNLOADS=never
+
+uv-lock: ## Regenerate <service>/uv.lock (SERVICE=pytest, default: all locked images)
+	@for s in $(or $(SERVICE),$(UV_LOCKED_SERVICES)); do \
+		$(UV_DOCKER) -v "$(CURDIR)/$$s:/work" -w /work $(UV_IMAGE) uv lock || exit 1; \
+	done
+
+lock-check: ## Fail if a locked image's uv.lock is out of date with its pyproject.toml
+	@for s in $(UV_LOCKED_SERVICES); do \
+		$(UV_DOCKER) -v "$(CURDIR)/$$s:/work:ro" -w /work $(UV_IMAGE) uv lock --check || exit 1; \
+	done
 
 dev: ## Start all containers in development mode
 	docker compose up

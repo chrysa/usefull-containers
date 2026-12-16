@@ -15,13 +15,15 @@ RUN set -x \
     && rm -rf /var/cache/apk/* \
     && chown -R sphinx:sphinx /app
 
-USER sphinx
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /usr/local/bin/uv
+ENV UV_PYTHON_DOWNLOADS=never \
+    UV_NO_CACHE=1 \
+    UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1 \
+    UV_TOOL_DIR=/opt/uv-tools \
+    UV_TOOL_BIN_DIR=/usr/local/bin
+RUN uv tool install --no-build --python /usr/local/bin/python3 sphinx==6.1.3 --with graphviz==0.20.1 --with recommonmark==0.7.1 --with sphinx-rtd-theme==1.2.0
 
-RUN set -x \
-    && python -m pip install --only-binary :all: --quiet --no-cache-dir --upgrade pip \
-    && pip install --only-binary :all: --quiet --no-cache-dir graphviz==0.20.1 \
-    && pip install --only-binary :all: --quiet --no-cache-dir recommonmark==0.7.1 \
-    && pip install --only-binary :all: --quiet --no-cache-dir sphinx==6.1.3 \
-    && pip install --only-binary :all: --quiet --no-cache-dir sphinx-rtd-theme==1.2.0
+USER sphinx
 
 CMD ["sphinx-build", "-b", "html", ".", "_build"]

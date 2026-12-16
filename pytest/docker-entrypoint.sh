@@ -12,8 +12,18 @@ elif [ -f "/app/tox.ini" ]; then
     config="--rcfile=/app/tox.ini"
 fi
 
-pip install --only-binary :all: --quiet --no-cache-dir .
-pip install --only-binary :all: --quiet --no-cache-dir .[pytest]
+# Install the tested project into the image venv (/opt/venv) without removing
+# the pytest toolchain (--inexact). Uses the project's uv.lock when present.
+extra=""
+if grep -Eq '^[[:space:]]*pytest[[:space:]]*=' /app/pyproject.toml 2>/dev/null; then
+    extra="--extra pytest"
+fi
+locked=""
+if [ -f /app/uv.lock ]; then
+    locked="--locked"
+fi
+# shellcheck disable=SC2086
+uv sync --active --inexact --quiet --project /app ${locked} ${extra}
 
 if [ -z "$@" ]; then
     files=$(find /app -name "*.py")

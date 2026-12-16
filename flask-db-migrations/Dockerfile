@@ -13,13 +13,17 @@ RUN set -x \
     && adduser -D --system --shell /usr/bin/bash flask-db-migration flask-db-migration \
     && chown -R flask-db-migration:flask-db-migration /app
 
-USER flask-db-migration
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /usr/local/bin/uv
+ENV UV_PYTHON_DOWNLOADS=never \
+    UV_NO_CACHE=1 \
+    UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1 \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    VIRTUAL_ENV=/opt/venv \
+    PATH=/opt/venv/bin:$PATH
+COPY pyproject.toml uv.lock /opt/env/
+RUN uv sync --locked --no-build --no-install-project --project /opt/env
 
-RUN set -x \
-    && python -m pip install --only-binary :all: --quiet --no-cache-dir --upgrade pip \
-    && pip install --only-binary :all: --quiet --no-cache-dir alembic==1.6.5 \
-    && pip install --only-binary :all: --quiet --no-cache-dir psycopg2==2.9.1 \
-    && pip install --only-binary :all: --quiet --no-cache-dir PyYAML==6.0.2 \
-    && pip install --only-binary :all: --quiet --no-cache-dir SQLAlchemy==1.4.22
+USER flask-db-migration
 
 CMD ["alembic","-x","data=true","upgrade","head"]
