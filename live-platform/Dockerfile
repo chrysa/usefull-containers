@@ -10,8 +10,9 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 WORKDIR /app
 
+COPY --from=ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 /uv /usr/local/bin/uv
+
 RUN set -x \
-    && python -m pip install --only-binary :all: --quiet --no-cache-dir --upgrade pip \
     && addgroup --system platform \
     && adduser --system --shell /bin/sh --ingroup platform platform \
     && chown -R platform:platform /app
@@ -22,7 +23,7 @@ FROM base AS deps
 
 COPY requirements.txt /tmp/requirements.txt
 
-RUN pip install --only-binary :all: --quiet --no-cache-dir -r /tmp/requirements.txt
+RUN uv pip install --system --only-binary :all: --quiet --no-cache -r /tmp/requirements.txt
 
 # ── runtime ───────────────────────────────────────────────────────────────────
 

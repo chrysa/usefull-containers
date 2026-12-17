@@ -44,9 +44,12 @@ jobs:
           cache: 'npm'
         continue-on-error: true
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+
       - name: Install dependencies
         run: |
-          if [ -f requirements.txt ]; then pip install --only-binary :all: -r requirements.txt; fi
+          if [ -f requirements.txt ]; then uv pip install --system --only-binary :all: -r requirements.txt; fi
           if [ -f package.json ]; then npm ci --ignore-scripts; fi
 
       - name: Run quality gate verification
