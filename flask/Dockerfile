@@ -15,18 +15,18 @@ RUN set -x \
     && adduser -D --system --shell /usr/bin/bash flask flask \
     && chown -R flask:flask /app
 
-USER flask
+COPY --from=ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 /uv /usr/local/bin/uv
+ENV UV_PYTHON_DOWNLOADS=never \
+    UV_NO_CACHE=1 \
+    UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1 \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    VIRTUAL_ENV=/opt/venv \
+    PATH=/opt/venv/bin:$PATH
+COPY pyproject.toml uv.lock /opt/env/
+RUN uv sync --locked --no-build --no-install-project --project /opt/env
 
-RUN set -x \
-    && python -m pip install --only-binary :all: --quiet --no-cache-dir --upgrade pip \
-    && pip install --only-binary :all: --quiet --no-cache-dir flask-marshmallow==0.14.0 \
-    && pip install --only-binary :all: --quiet --no-cache-dir flask-restx==0.5.0 \
-    && pip install --only-binary :all: --quiet --no-cache-dir Flask-WTF==0.15.1 \
-    && pip install --only-binary :all: --quiet --no-cache-dir marshmallow-sqlalchemy==0.26.1 \
-    && pip install --only-binary :all: --quiet --no-cache-dir PyYAML==5.4.1 \
-    && pip install --only-binary :all: --quiet --no-cache-dir requests==2.26.0 \
-    && pip install --only-binary :all: --quiet --no-cache-dir uwsgi==2.0.19.1 \
-    && pip install --only-binary :all: --quiet --no-cache-dir wtforms==2.3.3
+USER flask
 
 WORKDIR /app
 

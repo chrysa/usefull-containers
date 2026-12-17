@@ -1,0 +1,19 @@
+# Locked environment of the flask image (uv sync --locked in the Dockerfile).
+# Regenerate uv.lock with: make uv-lock SERVICE=flask
+[project]
+name = "flask-image"
+version = "0.0.0"
+requires-python = ">=3.14"
+dependencies = [
+    "flask-marshmallow==0.14.0",
+    "flask-restx==0.5.0",
+    "Flask-WTF==0.15.1",
+    "marshmallow-sqlalchemy==0.26.1",
+    "PyYAML==5.4.1",
+    "requests==2.26.0",
+    "uwsgi==2.0.19.1",
+    "wtforms==2.3.3",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,20 @@
+# Locked environment of the pytest image (uv sync --locked in the Dockerfile).
+# Regenerate uv.lock with: make uv-lock SERVICE=pytest
+[project]
+name = "pytest-image"
+version = "0.0.0"
+requires-python = ">=3.14"
+dependencies = [
+    "faker==18.4.0",
+    "mock==5.0.1",
+    "pytest==8.4.2",
+    "pytest-benchmark==4.0.0",
+    "pytest-cov==4.0.0",
+    "pytest-depends==1.0.1",
+    "pytest-func-cov==0.2.3",
+    "pytest-html==3.2.0",
+    "pytest-mock==3.10.0",
+]
+
+[tool.uv]
+package = false
