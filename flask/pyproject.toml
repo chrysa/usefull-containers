@@ -10,7 +10,7 @@ dependencies = [
     "Flask-WTF==0.15.1",
     "marshmallow-sqlalchemy==0.26.1",
     "PyYAML==5.4.1",
-    "requests==2.26.0",
+    "requests==2.33.0",
     "uwsgi==2.0.19.1",
     "wtforms==2.3.3",
 ]
