@@ -96,7 +96,7 @@ requires-dist = [
     { name = "marshmallow-sqlalchemy", specifier = "==0.26.1" },
     { name = "pyyaml", specifier = "==5.4.1" },
     { name = "requests", specifier = "==2.26.0" },
-    { name = "uwsgi", specifier = "==2.0.19.1" },
+    { name = "uwsgi", specifier = "==2.0.22" },
     { name = "wtforms", specifier = "==2.3.3" },
 ]
 
@@ -492,9 +492,9 @@ wheels = [
 
 [[package]]
 name = "uwsgi"
-version = "2.0.19.1"
+version = "2.0.22"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/c7/75/45234f7b441c59b1eefd31ba3d1041a7e3c89602af24488e2a22e11e7259/uWSGI-2.0.19.1.tar.gz", hash = "sha256:faa85e053c0b1be4d5585b0858d3a511d2cd10201802e8676060fd0a109e5869", size = 803862, upload-time = "2020-06-17T09:12:57.378Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a7/4e/c4d5559b3504bb65175a759392b03cac04b8771e9a9b14811adf1151f02f/uwsgi-2.0.22.tar.gz", hash = "sha256:4cc4727258671ac5fa17ab422155e9aaef8a2008ebb86e4404b66deaae965db2", size = 809747, upload-time = "2023-07-27T15:40:10.137Z" }
 
 [[package]]
 name = "werkzeug"

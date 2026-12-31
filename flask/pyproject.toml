@@ -11,7 +11,7 @@ dependencies = [
     "marshmallow-sqlalchemy==0.26.1",
     "PyYAML==5.4.1",
     "requests==2.26.0",
-    "uwsgi==2.0.19.1",
+    "uwsgi==2.0.22",
     "wtforms==2.3.3",
 ]
 
