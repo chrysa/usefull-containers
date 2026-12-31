@@ -91,7 +91,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "flask-marshmallow", specifier = "==0.14.0" },
-    { name = "flask-restx", specifier = "==0.5.0" },
+    { name = "flask-restx", specifier = "==0.5.1" },
     { name = "flask-wtf", specifier = "==0.15.1" },
     { name = "marshmallow-sqlalchemy", specifier = "==0.26.1" },
     { name = "pyyaml", specifier = "==5.4.1" },
@@ -116,7 +116,7 @@ wheels = [
 
 [[package]]
 name = "flask-restx"
-version = "0.5.0"
+version = "0.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aniso8601" },
@@ -126,9 +126,9 @@ dependencies = [
     { name = "six" },
     { name = "werkzeug" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f3/06/3745812225fe5c34456d9e874c55219aec8e44dd2053117d4e600761db62/flask-restx-0.5.0.tar.gz", hash = "sha256:7e9f7cd5e843dd653a71fafb7c8ce9d7b4fef29f982a2254b1e0ebb3fac1fe12", size = 5314490, upload-time = "2021-07-19T13:07:15.224Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/71/f2/ffca4b36b2888d3445e3ee9494cb8efe2af0d8ac96feb0f08a0fb04304b9/flask-restx-0.5.1.tar.gz", hash = "sha256:63c69a61999a34f1774eaccc6fc8c7f504b1aad7d56a8ec672264e52d9ac05f4", size = 5282772, upload-time = "2021-09-01T20:11:40.669Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f1/f4/d0c58c90297b4be184f3dd61209132aca40617f818618fa99bc33cf1fb5a/flask_restx-0.5.0-py2.py3-none-any.whl", hash = "sha256:c3c2b724e688c0a50ee5e78f2a508b7f0c34644f00f64170fa8a3d0cdc34f67a", size = 5359772, upload-time = "2021-07-19T13:07:12.61Z" },
+    { url = "https://files.pythonhosted.org/packages/1a/bf/42a0da71d0f5430516a6d582f3ca0872f0cec44b1d9f4694e1ab3c21fd14/flask_restx-0.5.1-py2.py3-none-any.whl", hash = "sha256:96157547acaa8892adcefd8c60abf9040212ac2a8634937a82946e07b46147fd", size = 5327723, upload-time = "2021-09-01T20:11:38.434Z" },
 ]
 
 [[package]]
